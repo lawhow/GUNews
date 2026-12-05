@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hilltop Dispatch — Georgetown University News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="brand">
+          <div class="crest" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 7C6 5.89543 6.89543 5 8 5H32C33.1046 5 34 5.89543 34 7V20C34 28.2 27.6 33.8 20 36C12.4 33.8 6 28.2 6 20V7Z" stroke="currentColor" stroke-width="2" />
+              <path d="M13 18.5H27M20 11.5V28.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+              <circle cx="20" cy="18.5" r="2.75" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Georgetown University · Washington, D.C.</p>
+            <h1 class="site-title">The Hilltop Dispatch</h1>
+          </div>
+        </div>
+
+        <div class="masthead-actions">
+          <div class="status-group" aria-live="polite">
+            <span id="status-pill" class="status-pill is-loading">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="status-text">Collecting news…</span>
+            </span>
+            <span id="last-updated" class="last-updated"></span>
+          </div>
+
+          <div class="action-buttons">
+            <button
+              id="theme-toggle"
+              class="icon-btn"
+              type="button"
+              aria-label="Toggle dark mode"
+              title="Toggle light or dark theme"
+            >
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+
+            <button
+              id="refresh-btn"
+              class="refresh-btn"
+              type="button"
+              aria-label="Refresh Georgetown University news"
+            >
+              <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+              <span id="refresh-label">Refresh</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="masthead-bar">
+        <nav class="source-filters" aria-label="Filter by news source">
+          <button class="filter-chip is-active" type="button" data-source="all">All Sources</button>
+          <button class="filter-chip" type="button" data-source="the-hoya">The Hoya</button>
+          <button class="filter-chip" type="button" data-source="georgetown-edu">Georgetown Univ.</button>
+          <button class="filter-chip" type="button" data-source="georgetown-voice">The Voice</button>
+          <button class="filter-chip" type="button" data-source="national-press">National Press</button>
+          <button class="filter-chip" type="button" data-source="guhoyas">Athletics</button>
+        </nav>
+
+        <p class="edition-meta" id="edition-date"></p>
+      </div>
+    </header>
+
+    <div id="notice-banner" class="notice-banner" hidden role="status">
+      <span id="notice-message"></span>
+      <button id="notice-retry" class="notice-action" type="button">Try again</button>
+    </div>
+
+    <main id="news-main">
+      <section
+        id="news-grid"
+        class="news-grid"
+        aria-label="Georgetown University news blocks"
+        aria-busy="true"
+      ></section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Curated automatically from <strong>The Hoya</strong>, <strong>Georgetown University</strong>,
+        <strong>The Georgetown Voice</strong>, <strong>GU Hoyas Athletics</strong>, and national press feeds.
+      </p>
+      <p class="footer-hint">Press <kbd>R</kbd> anytime to refresh · Reading time estimated at 220 WPM</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
