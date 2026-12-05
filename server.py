@@ -31,7 +31,10 @@ import xml.etree.ElementTree as ET
 
 
 APP_DIR = Path(__file__).resolve().parent
-DEFAULT_PORT = 8765
+""" DEFAULT_PORT = 8765
+to run on render.com
+"""
+DEFAULT_PORT = int(os.environ.get("PORT", 8765))
 WORDS_PER_MINUTE = 220
 CACHE_TTL_SECONDS = 120
 
